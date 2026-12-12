@@ -27,7 +27,7 @@ GitHub Actions lit les secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` et
 `AWS_DEFAULT_REGION`. Une pull request issue d'une branche du dépôt reçoit le
 rapport CML. Sur `main`, le workflow pousse les objets DVC vers Backblaze avant
 de publier le nouveau verrou DVC dans Git. Le job suivant publie l'image
-`iris-production:latest` sur GHCR.
+`ghcr.io/oussamafelouach-etu-lgtm/ml-dvc-iris-production:latest` sur GHCR.
 
 ```powershell
 docker build -t ml-dvc-iris:latest .
