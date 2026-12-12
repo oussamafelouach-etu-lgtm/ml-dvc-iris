@@ -9,6 +9,5 @@ __pycache__/
 # sont exclus par .dvc/.gitignore, cree par "dvc init".
 # Les fichiers de donnees suivis par DVC sont ignores par data/.gitignore (cree par "dvc add").
 
-models/
-metrics/
 reports/
+b2.env

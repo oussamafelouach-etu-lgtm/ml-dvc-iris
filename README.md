@@ -1,5 +1,43 @@
 # Exercice 1 – Configuration DVC (Projet Iris) – remote local puis Backblaze B2
 
+## Exercice 4 – Pipeline et intégration MLOps
+
+Le pipeline DVC entraîne et évalue un Random Forest sur Iris, puis compare son
+accuracy complète à celle du modèle de production. L'accuracy de test provient
+de la partition stratifiée. L'accuracy complète inclut aussi les données
+d'entraînement et sert de critère de promotion dans cet exercice.
+
+```powershell
+python -m pip install -r requirements.txt
+$env:AWS_REQUEST_CHECKSUM_CALCULATION = 'when_required'
+$env:AWS_RESPONSE_CHECKSUM_VALIDATION = 'when_required'
+dvc pull -r b2remote
+dvc repro
+dvc dag
+dvc metrics show
+python -X utf8 scripts/generate_cml_report.py
+dvc plots show -o reports/plots
+```
+
+`data/iris_preprocessed.csv` est désormais une sortie de `prepare`. Les
+commandes de suivi manuel du CSV prétraité dans l'exercice 1 correspondent à
+l'état du projet avant l'ajout du pipeline.
+
+GitHub Actions lit les secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` et
+`AWS_DEFAULT_REGION`. Une pull request issue d'une branche du dépôt reçoit le
+rapport CML. Sur `main`, le workflow pousse les objets DVC vers Backblaze avant
+de publier le nouveau verrou DVC dans Git. Le job suivant publie l'image
+`iris-production:latest` sur GHCR.
+
+```powershell
+docker build -t ml-dvc-iris:latest .
+docker run --rm -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_DEFAULT_REGION ml-dvc-iris:latest
+```
+
+Pour Docker, les variables AWS doivent être présentes dans le terminal, ou
+fournies via `docker run --rm --env-file b2.env ml-dvc-iris:latest`. Le fichier
+`b2.env` est exclu de Git et du contexte Docker.
+
 Ce projet accompagne l'Exercice 1 du chapitre 4 (DVC) : configuration de DVC et préparation
 du dataset *Iris*. On commence avec un **remote local** (`localremote`, dossier `../dvc_storage`),
 puis on passe à un **stockage distant Backblaze B2** (compatible S3, remote `b2remote`).

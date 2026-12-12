@@ -27,7 +27,7 @@ def main():
     df_scaled["target"] = y
 
     prep_path.parent.mkdir(parents=True, exist_ok=True)
-    df_scaled.to_csv(prep_path, index=False)
+    df_scaled.to_csv(prep_path, index=False, lineterminator="\n")
     print(f"Dataset prétraité sauvegardé dans {prep_path}")
 
 
