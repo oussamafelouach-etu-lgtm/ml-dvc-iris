@@ -49,7 +49,8 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: cml comment create --target=pr reports/cml_report.md
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: cml comment create --target="pr/$PR_NUMBER" reports/cml_report.md
       - name: Publish DVC objects to Backblaze
         if: github.event_name == 'push'
         env:
