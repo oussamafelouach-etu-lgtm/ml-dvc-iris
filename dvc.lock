@@ -31,22 +31,22 @@ stages:
       params.yaml:
         train:
           n_estimators: 100
-          max_depth: 5
+          max_depth: 4
           random_state: 42
           test_size: 0.2
     outs:
     - path: metrics/feature_importances.json
       hash: md5
-      md5: b52db2344fe15dc15293d3d652db1cae
+      md5: 43d820f11cb16f89405c2971bdc33b65
       size: 333
     - path: metrics/train_metrics.json
       hash: md5
-      md5: 02c00b1ad18683f37bd826b4e9839038
+      md5: b91b00b30d8828e9db02988d6a7c8692
       size: 42
     - path: models/random_forest.pkl
       hash: md5
-      md5: 60b5cfde08e886ed2dfcd75dbb0d849d
-      size: 163457
+      md5: d2a71fdcebbbd10545537ee2eaf82b46
+      size: 150113
   evaluate:
     cmd: python src/evaluate.py
     deps:
@@ -56,8 +56,8 @@ stages:
       size: 12137
     - path: models/random_forest.pkl
       hash: md5
-      md5: 60b5cfde08e886ed2dfcd75dbb0d849d
-      size: 163457
+      md5: d2a71fdcebbbd10545537ee2eaf82b46
+      size: 150113
     - path: src/evaluate.py
       hash: md5
       md5: 1f46470cc8fe5b8a9cbf4ec675bcecda
@@ -65,27 +65,27 @@ stages:
     outs:
     - path: metrics/class_metrics.json
       hash: md5
-      md5: b20e5b2cc00b3b4a0cf37933340a425d
-      size: 306
+      md5: d7937caa67c10eb0268379ec62e86a26
+      size: 344
     - path: metrics/confusion_matrix.csv
       hash: md5
-      md5: cc95a40944b00f150fe2f8d0656d9cdd
+      md5: 30ceae4519a5550e10da5b1e325ad2ad
       size: 617
     - path: metrics/eval_metrics.json
       hash: md5
-      md5: 99cc85bb34e5c785c6cda7569511a98b
+      md5: d8a57fa1b9378d57fadd14f61ec86208
       size: 47
   deploy:
     cmd: python scripts/deploy.py
     deps:
     - path: metrics/eval_metrics.json
       hash: md5
-      md5: 99cc85bb34e5c785c6cda7569511a98b
+      md5: d8a57fa1b9378d57fadd14f61ec86208
       size: 47
     - path: models/random_forest.pkl
       hash: md5
-      md5: 60b5cfde08e886ed2dfcd75dbb0d849d
-      size: 163457
+      md5: d2a71fdcebbbd10545537ee2eaf82b46
+      size: 150113
     - path: scripts/deploy.py
       hash: md5
       md5: fe7e41eb86612cdfe67a01f00e0d523c
@@ -93,9 +93,9 @@ stages:
     outs:
     - path: metrics/best_metrics.json
       hash: md5
-      md5: c400ddc808aead1cbcea6990f2d5d5bb
+      md5: ce1bd4ecb9735897fe01af9d4e78f66a
       size: 152
     - path: models/production_model.pkl
       hash: md5
-      md5: 60b5cfde08e886ed2dfcd75dbb0d849d
-      size: 163457
+      md5: d2a71fdcebbbd10545537ee2eaf82b46
+      size: 150113
