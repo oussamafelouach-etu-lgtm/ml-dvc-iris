@@ -1,0 +1,2 @@
+['remote "localremote"']
+    url = ../../dvc_storage
